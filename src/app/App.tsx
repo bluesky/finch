@@ -15,13 +15,22 @@ import FinchAppLayout from '@/components/FinchAppLayout/FinchAppLayout';
 
 import { RouteItem } from '@/types/navigationRouterTypes';
 
-import { House, Table, TestTube, Question } from '@phosphor-icons/react';
+import { House, Table, TestTube, Question, Moon, Sun } from '@phosphor-icons/react';
+import { useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { finchIcons } from '@/assets/icons';
 
 const queryClient = new QueryClient();
 
 function App() {
+    // Ttoggles Tailwind's class-based dark mode on <html>.
+    const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
+    const toggleDark = () => {
+        const next = !isDark;
+        document.documentElement.classList.toggle('dark', next);
+        setIsDark(next);
+    };
+
     const routes: RouteItem[] = [
         {
             element: <AboutFinchPage />,
@@ -128,6 +137,21 @@ function App() {
                         <div className="h-12 aspect-square text-sky-950">
                             {finchIcons.finchPortraitFrameless}
                         </div>
+                    }
+                    headerRightSlot={
+                        // TEMP (testing only): dark mode toggle
+                        <button
+                            type="button"
+                            onClick={toggleDark}
+                            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                            className="mr-6 h-8 aspect-square text-sky-950 hover:text-sky-600"
+                        >
+                            {isDark ? (
+                                <Sun className="w-full h-full" />
+                            ) : (
+                                <Moon className="w-full h-full" />
+                            )}
+                        </button>
                     }
                 />
             </QueryClientProvider>
