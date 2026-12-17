@@ -260,8 +260,9 @@ export default function VisxLinePlot({ plotData, domain, defaultHeight = 400 }: 
                                             <div
                                                 style={{
                                                     padding: '8px',
-                                                    background: 'white',
-                                                    border: '1px solid #ccc',
+                                                    background: theme.backgroundColor,
+                                                    color: theme.htmlLabel?.color,
+                                                    border: `1px solid ${theme.gridStyles.stroke}`,
                                                     borderRadius: '4px',
                                                 }}
                                             >
