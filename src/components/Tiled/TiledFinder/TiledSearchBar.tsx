@@ -225,7 +225,7 @@ export default function TiledSearchBar({
     };
 
     return (
-        <div className="relative flex justify-end w-64 h-10 " ref={containerRef}>
+        <div className="relative flex justify-end w-fit h-10" ref={containerRef}>
             {/* Main search component */}
             <div
                 className={`
