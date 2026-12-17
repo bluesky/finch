@@ -19,7 +19,9 @@ export type TiledAuthProvider = {
     mode: TiledAuthProviderMode;
     links: {
         auth_endpoint: string;
-        [key: string]: string;
+        /** Browser-facing authorize URL for external (OIDC) providers. Newer Tiled servers only; prefer over `auth_endpoint` when present. */
+        authorize_endpoint?: string;
+        [key: string]: string | undefined;
     };
     confirmation_message?: string | null;
     extra_scopes?: string[] | null;

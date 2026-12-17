@@ -22,7 +22,10 @@ export default function LoginOIDC({
     const popupRef = useRef<Window | null>(null);
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-    const defaultLoginUrl = provider.links.auth_endpoint;
+    // Newer Tiled servers advertise `authorize_endpoint` (the Tiled-hosted redirect into the
+    // provider) alongside `auth_endpoint`, which now points at the provider's device-flow URL.
+    // Older servers only send `auth_endpoint`, so fall back to it for backwards compatibility.
+    const defaultLoginUrl = provider.links.authorize_endpoint || provider.links.auth_endpoint;
     const loginUrl = oidcRedirectUrl
         ? `${defaultLoginUrl}${defaultLoginUrl.includes('?') ? '&' : '?'}state=${oidcRedirectUrl}`
         : defaultLoginUrl;

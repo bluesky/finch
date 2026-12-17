@@ -171,7 +171,7 @@ describe('Tiled Component Error Handling', () => {
         await waitFor(
             async () => {
                 // Check that the Login component is rendered (by looking for the header and auth providers)
-                expect(screen.getByText('Tiled')).toBeInTheDocument();
+                expect(screen.getByAltText('Tiled')).toBeInTheDocument();
 
                 // Should show the login provider selection screen with header
                 expect(screen.getByText('Select Login Provider')).toBeInTheDocument();

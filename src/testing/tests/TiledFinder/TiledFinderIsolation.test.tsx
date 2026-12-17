@@ -100,7 +100,7 @@ describe('TiledFinder inside an app-level TiledApiProvider', () => {
         expect(new Set(appHeaders)).toEqual(new Set(['ApiKey app-key']));
         expect(propHeaders).toEqual([]);
         // The header shows the server actually being browsed.
-        expect(screen.getByText(SERVER_B)).toBeInTheDocument();
+        expect(screen.getByAltText('Tiled')).toHaveAttribute('data-tooltip-content', SERVER_B);
     });
 });
 
