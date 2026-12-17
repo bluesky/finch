@@ -46,16 +46,18 @@ export default function LoginUsernamePassword({
     }, [username, password, onSuccess, provider, setWarning, login, isPending]);
     return (
         <section className="flex flex-col items-center space-y-8 mt-8 flex-shrink-0">
-            <h2 className="text-slate-700 font-light text-lg">Please login to access Tiled</h2>
+            <h2 className="text-slate-700 dark:text-slate-100 font-light text-lg">
+                Please login to access Tiled
+            </h2>
             <input
-                className="w-72 h-10 pl-2 border border-slate-500"
+                className="w-72 h-10 pl-2 border border-slate-500 dark:bg-sky-950 dark:text-white dark:placeholder:text-slate-300"
                 type="text"
                 placeholder="Username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
             />
             <input
-                className="w-72 h-10 pl-2 border border-slate-500"
+                className="w-72 h-10 pl-2 border border-slate-500 dark:bg-sky-950 dark:text-white dark:placeholder:text-slate-300"
                 type="password"
                 placeholder="Password"
                 value={password}

@@ -76,7 +76,7 @@ export default function ButtonCopyToClipboard({
     return (
         <button
             {...props}
-            className={`${isCopied ? 'text-sky-500' : 'text-slate-400'} ${sizes[size]} hover:text-sky-300 hover:cursor-pointer flex`}
+            className={`${isCopied ? 'text-sky-500' : 'text-slate-400 dark:text-slate-300'} ${sizes[size]} hover:text-sky-300 hover:cursor-pointer flex`}
             onClick={(e) => handleCopyClick(e)}
         >
             {isCopied ? (

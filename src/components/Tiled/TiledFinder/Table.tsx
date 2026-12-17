@@ -32,7 +32,7 @@ export default function Table({
                 <div className="flex items-center justify-center w-full h-96 overflow-hidden">
                     {/* Loading Wheel */}
                     <svg
-                        className="animate-spin h-10 w-10 overflow-hidden text-slate-400 m-auto my-12"
+                        className="animate-spin h-10 w-10 overflow-hidden text-slate-400 dark:text-slate-300 m-auto my-12"
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
                         viewBox="0 0 24 24"
@@ -53,14 +53,14 @@ export default function Table({
                     </svg>
                 </div>
             ) : (
-                <table className="m-auto shadow-md h-full bg-white">
-                    <thead className="bg-gray-200 sticky top-0 z-10">
+                <table className="m-auto shadow-md h-full bg-white dark:bg-slate-800">
+                    <thead className="bg-gray-200 dark:bg-slate-700 sticky top-0 z-10">
                         <tr>
-                            <th className="w-12 px-2 py-2 border-r border-gray-300 bg-gray-200 sticky left-0 z-20"></th>
+                            <th className="w-12 px-2 py-2 border-r border-gray-300 dark:border-slate-600 bg-gray-200 dark:bg-slate-700 sticky left-0 z-20"></th>
                             {columns.map((col) => (
                                 <th
                                     key={col}
-                                    className="border border-gray-300 px-4 py-2 text-left"
+                                    className="border border-gray-300 dark:border-slate-600 px-4 py-2 text-left"
                                 >
                                     {col}
                                 </th>
@@ -69,14 +69,17 @@ export default function Table({
                     </thead>
                     <tbody>
                         {visibleData.map((row, rowIndex) => (
-                            <tr key={rowIndex} className="hover:bg-gray-100 max-h-5">
-                                <td className="w-12 px-2 py-2 text-xs text-gray-400 text-center border-r bg-gray-50 sticky left-0 z-10">
+                            <tr
+                                key={rowIndex}
+                                className="hover:bg-gray-100 dark:hover:bg-slate-700 max-h-5"
+                            >
+                                <td className="w-12 px-2 py-2 text-xs text-gray-400 dark:text-slate-300 text-center border-r dark:border-slate-600 bg-gray-50 dark:bg-slate-900 sticky left-0 z-10">
                                     {rowIndex}
                                 </td>
                                 {dataHasKeys && Object.keys(row as TiledTableRow).length === 0 && (
                                     <td
                                         colSpan={columns.length}
-                                        className="text-center text-gray-500"
+                                        className="text-center text-gray-500 dark:text-slate-300"
                                     >
                                         No data available
                                     </td>
@@ -84,7 +87,10 @@ export default function Table({
                                 {dataHasKeys &&
                                     Object.keys(row as TiledTableRow).length > 0 &&
                                     columns.map((col) => (
-                                        <td key={col} className="border border-gray-300 px-4 py-2">
+                                        <td
+                                            key={col}
+                                            className="border border-gray-300 dark:border-slate-600 px-4 py-2"
+                                        >
                                             {typeof (row as TiledTableRow)[col] === 'number'
                                                 ? parseFloat(
                                                       (
@@ -99,7 +105,7 @@ export default function Table({
                                         (element: string | number, index: number) => (
                                             <td
                                                 key={index}
-                                                className="border border-gray-300 px-4 py-2"
+                                                className="border border-gray-300 dark:border-slate-600 px-4 py-2"
                                             >
                                                 {typeof element === 'number'
                                                     ? parseFloat(

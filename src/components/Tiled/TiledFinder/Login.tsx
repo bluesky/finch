@@ -36,7 +36,7 @@ export default function Login({ onSuccess, url, oidcRedirectUrl }: LoginProps) {
     const displayedWarning = warning ?? serverInfoWarning;
 
     return (
-        <div className="w-full h-full bg-white flex flex-col items-center overflow-auto">
+        <div className="w-full h-full bg-white dark:bg-slate-800 flex flex-col items-center overflow-auto">
             <TiledHeader
                 handleExpandClick={() => {}}
                 isExpanded={false}
@@ -74,8 +74,10 @@ export default function Login({ onSuccess, url, oidcRedirectUrl }: LoginProps) {
             )}
             {displayedWarning && (
                 <section className="flex items-center max-w-72 m-auto space-x-4 my-4 flex-shrink-0">
-                    <Warning className="text-red-700 flex-shrink-0" size={32} />
-                    <p className="text-red-700 text-left text-sm">{displayedWarning}</p>
+                    <Warning className="text-red-700 dark:text-red-400 flex-shrink-0" size={32} />
+                    <p className="text-red-700 dark:text-red-400 text-left text-sm">
+                        {displayedWarning}
+                    </p>
                 </section>
             )}
             <LoginHelp serverInfo={serverInfo} />

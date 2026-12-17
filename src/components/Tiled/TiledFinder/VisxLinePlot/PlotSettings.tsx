@@ -515,7 +515,7 @@ export default function PlotSettings({
 
             <div className="w-full flex flex-col justify-center gap-8 pl-4">
                 <span
-                    className="flex gap-2 items-center w-full hover:cursor-pointer hover:text-slate-500"
+                    className="flex gap-2 items-center w-full hover:cursor-pointer hover:text-slate-500 dark:hover:text-white"
                     onClick={() => setShowSettings(!showSettings)}
                 >
                     <ChartLine size={24} /> {showSettings ? 'Hide' : 'Show'} Plot Settings
@@ -525,7 +525,7 @@ export default function PlotSettings({
                     <PlotSettingsRow title="X-Axis" className="items-start">
                         <div className="flex flex-col gap-2">
                             <select
-                                className="w-36 border border-slate-200"
+                                className="w-36 border border-slate-200 dark:border-slate-600 dark:bg-sky-950 dark:text-white"
                                 value={settings.xAxisKey}
                                 onChange={(e) => updateSetting('xAxisKey', e.target.value)}
                             >
@@ -536,7 +536,7 @@ export default function PlotSettings({
                                     </option>
                                 ))}
                             </select>
-                            <p className="text-xs text-gray-600">
+                            <p className="text-xs text-gray-600 dark:text-slate-200">
                                 Current:{' '}
                                 {settings.xAxisKey === '__index'
                                     ? 'Array Index'
@@ -547,7 +547,7 @@ export default function PlotSettings({
                     <PlotSettingsRow title="Values" className="items-start">
                         <div className="flex flex-wrap">
                             <select
-                                className="w-36 h-24 flex-shrink-0 border border-slate-200"
+                                className="w-36 h-24 flex-shrink-0 border border-slate-200 dark:border-slate-600 dark:bg-sky-950 dark:text-white"
                                 multiple
                                 value={dataKeys}
                                 onChange={(e) => {
@@ -580,7 +580,7 @@ export default function PlotSettings({
                                             )
                                         }
                                         key={key}
-                                        className="flex items-center mx-2 hover:cursor-pointer text-slate-400 hover:text-red-500"
+                                        className="flex items-center mx-2 hover:cursor-pointer text-slate-400 dark:text-slate-300 hover:text-red-500"
                                     >
                                         {key} <X size={12} />
                                     </span>

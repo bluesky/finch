@@ -123,7 +123,7 @@ export default function LoginOIDC({
 
     return (
         <section className="mt-8 flex flex-col items-center space-y-6">
-            <h2 className="text-3xl text-slate-700 font-light">
+            <h2 className="text-3xl text-slate-700 dark:text-slate-100 font-light">
                 {status === 'waiting' && 'Waiting for you to authenticate'}
                 {status === 'checking' && 'Checking authentication...'}
                 {status === 'success' && 'Authentication successful!'}
@@ -137,13 +137,16 @@ export default function LoginOIDC({
             )}
 
             {(status === 'waiting' || status === 'checking') && (
-                <CircleNotch className="text-slate-500 mt-4 animate-spin" size={72} />
+                <CircleNotch
+                    className="text-slate-500 dark:text-slate-300 mt-4 animate-spin"
+                    size={72}
+                />
             )}
 
             <p className="w-full px-12 text-wrap">
                 Having trouble finding the popup? Try going directly to{' '}
                 <a
-                    className="text-blue-500 underline"
+                    className="text-blue-500 dark:text-sky-400 underline"
                     href={loginUrl}
                     target="_blank"
                     rel="noopener noreferrer"

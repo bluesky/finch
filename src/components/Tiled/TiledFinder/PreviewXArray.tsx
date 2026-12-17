@@ -115,11 +115,11 @@ export default function PreviewXArray({ xarrayItem }: PreviewXArrayProps) {
 
     return (
         <div className="w-full px-12">
-            <p className="text-sky-900 text-center mb-4">{xarrayItem.id}</p>
+            <p className="text-sky-900 dark:text-white text-center mb-4">{xarrayItem.id}</p>
 
             {/* Dimension info */}
             <div className="mb-4 text-center">
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-gray-600 dark:text-slate-200">
                     Dimensions: {dims.map((dim, i) => `${dim}(${shape[i]})`).join(' × ')}
                 </p>
             </div>

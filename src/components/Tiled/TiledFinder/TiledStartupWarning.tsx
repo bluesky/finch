@@ -21,7 +21,7 @@ export default function TiledStartupWarning({ warningMessage }: TiledStartupWarn
                     to the same port.{' '}
                 </li>
             </ul>
-            <p className="text-sm text-gray-500 mt-8">
+            <p className="text-sm text-gray-500 dark:text-slate-300 mt-8">
                 If you check the console and see "Access to XMLHttpRequest at ... from origin ...
                 has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present
                 on the requested resource", then congratulations! You reached a Tiled server, but it
@@ -31,7 +31,7 @@ export default function TiledStartupWarning({ warningMessage }: TiledStartupWarn
                 file add an allow_origins entry with a list of urls you need to allow. See the Tiled
                 documentation for more details.{' '}
                 <a
-                    className="text-blue-500 underline"
+                    className="text-blue-500 dark:text-sky-400 underline"
                     href="https://blueskyproject.io/tiled/reference/service-configuration.html#allow-origins"
                 >
                     https://blueskyproject.io/tiled/reference/service-configuration.html#allow-origins

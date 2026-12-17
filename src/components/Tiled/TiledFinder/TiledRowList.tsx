@@ -127,13 +127,13 @@ function TiledRowLevel({
                     {`${startIndex} - ${endIndex} of ${totalResults}`}
                     <span
                         onClick={prevLink ? () => handleNewPageClick(prevLink, depth) : undefined}
-                        className={`${prevLink ? 'text-slate-600 hover:text-sky-500 hover:cursor-pointer' : 'text-slate-300'} text-base pl-4 pr-2`}
+                        className={`${prevLink ? 'text-slate-600 dark:text-slate-200 hover:text-sky-500 hover:cursor-pointer' : 'text-slate-300 dark:text-slate-600'} text-base pl-4 pr-2`}
                     >
                         &lt;
                     </span>
                     <span
                         onClick={nextLink ? () => handleNewPageClick(nextLink, depth) : undefined}
-                        className={`${nextLink ? 'text-slate-600 hover:text-sky-500 hover:cursor-pointer' : 'text-slate-300'} text-base`}
+                        className={`${nextLink ? 'text-slate-600 dark:text-slate-200 hover:text-sky-500 hover:cursor-pointer' : 'text-slate-300 dark:text-slate-600'} text-base`}
                     >
                         &gt;
                     </span>

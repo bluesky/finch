@@ -13,13 +13,13 @@ export default function LoginHelp({ serverInfo }: LoginHelpProps) {
     return (
         <>
             <p
-                className="text-slate-700 hover:text-slate-500 hover:cursor-pointer flex-shrink-0 mt-6 m-auto w-fit"
+                className="text-slate-700 dark:text-slate-100 hover:text-slate-500 dark:hover:text-white hover:cursor-pointer flex-shrink-0 mt-6 m-auto w-fit"
                 onClick={() => setShowHelp(!showHelp)}
             >
                 {showHelp ? 'hide server info' : 'info'}
             </p>
             {showHelp && (
-                <section className="flex flex-col items-center mt-4 flex-grow overflow-y-auto w-3/4 max-w-5xl m-auto mb-4  bg-slate-100 rounded-sm min-h-96">
+                <section className="flex flex-col items-center mt-4 flex-grow overflow-y-auto w-3/4 max-w-5xl m-auto mb-4  bg-slate-100 dark:bg-slate-700 rounded-sm min-h-96">
                     <div className="text-sm px-4 py-4 w-full">
                         <p className="w-full">
                             If you've reached this login form it indicates that the Tiled server has
@@ -40,8 +40,8 @@ export default function LoginHelp({ serverInfo }: LoginHelpProps) {
                             </button>
                         </span>
                         <div>
-                            <div className="flex items-center space-x-2 sticky top-0 bg-slate-100/90 pt-4 backdrop-blur-sm">
-                                <Lock className="text-slate-800" size={24} />
+                            <div className="flex items-center space-x-2 sticky top-0 bg-slate-100/90 dark:bg-slate-700/90 pt-4 backdrop-blur-sm">
+                                <Lock className="text-slate-800 dark:text-slate-100" size={24} />
                                 <p className="font-medium text-lg">Tiled Authentication Settings</p>
                             </div>
                             <pre className="pl-4">
@@ -50,8 +50,8 @@ export default function LoginHelp({ serverInfo }: LoginHelpProps) {
                             </pre>
                         </div>
                         <div>
-                            <div className="flex items-center space-x-2 sticky top-0 bg-slate-100/90 pt-4 backdrop-blur-sm">
-                                <Info className="text-slate-800" size={24} />
+                            <div className="flex items-center space-x-2 sticky top-0 bg-slate-100/90 dark:bg-slate-700/90 pt-4 backdrop-blur-sm">
+                                <Info className="text-slate-800 dark:text-slate-100" size={24} />
                                 <p className="font-medium text-lg">All Tiled Server Info</p>
                             </div>
                             <pre className="pl-4"> {JSON.stringify(serverInfo, null, 2)} </pre>
