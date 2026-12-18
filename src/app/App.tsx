@@ -1,5 +1,4 @@
 import './App.css';
-import '@blueskyproject/tiled/style.css';
 
 import { FinchConfigProvider } from './FinchConfigProvider';
 import AboutFinchPage from './pages/AboutFinchPage';
@@ -10,18 +9,28 @@ import Experiment from '@/components/Experiment/Experiment';
 import TestTiled from '@/components/TiledTest/TestTiled';
 import TiledWebsocket from '@/components/TiledWebsocket/TiledWebsocket';
 import TiledQueryPlayground from '@/components/TiledQueryPlayground/TiledQueryPlayground';
+import TiledFinderManualTest from '@/components/Tiled/TiledFinder/TiledFinderManualTest';
 
 import FinchAppLayout from '@/components/FinchAppLayout/FinchAppLayout';
 
 import { RouteItem } from '@/types/navigationRouterTypes';
 
-import { House, Table, TestTube, Question } from '@phosphor-icons/react';
+import { House, Table, TestTube, Question, Moon, Sun } from '@phosphor-icons/react';
+import { useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { finchIcons } from '@/assets/icons';
 
 const queryClient = new QueryClient();
 
 function App() {
+    // Ttoggles Tailwind's class-based dark mode on <html>.
+    const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
+    const toggleDark = () => {
+        const next = !isDark;
+        document.documentElement.classList.toggle('dark', next);
+        setIsDark(next);
+    };
+
     const routes: RouteItem[] = [
         {
             element: <AboutFinchPage />,
@@ -38,7 +47,7 @@ function App() {
             classNameContainer: 'bg-slate-50',
         },
         {
-            // Four manual testbeds, as real nested routes rather than local state — so each has
+            // Five manual testbeds, as real nested routes rather than local state — so each has
             // its own url, back and forward work, and a reload keeps you where you were.
             path: '/test',
             label: 'Test',
@@ -91,6 +100,15 @@ function App() {
                     isBackgroundTransparent: false,
                     classNameContainer: 'h-auto min-h-full bg-slate-50 p-4 text-slate-800',
                 },
+                {
+                    // The TiledFinder viewer in each of its UI modes, with the command that starts
+                    // the Tiled server each one needs.
+                    path: 'tiled-finder',
+                    label: 'TiledFinder',
+                    element: <TiledFinderManualTest />,
+                    isBackgroundTransparent: false,
+                    classNameContainer: 'h-auto min-h-full bg-slate-50 p-4 text-slate-800',
+                },
             ],
         },
         {
@@ -119,6 +137,21 @@ function App() {
                         <div className="h-12 aspect-square text-sky-950">
                             {finchIcons.finchPortraitFrameless}
                         </div>
+                    }
+                    headerRightSlot={
+                        // TEMP (testing only): dark mode toggle
+                        <button
+                            type="button"
+                            onClick={toggleDark}
+                            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                            className="mr-6 h-8 aspect-square text-sky-950 hover:text-sky-600"
+                        >
+                            {isDark ? (
+                                <Sun className="w-full h-full" />
+                            ) : (
+                                <Moon className="w-full h-full" />
+                            )}
+                        </button>
                     }
                 />
             </QueryClientProvider>
