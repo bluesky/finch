@@ -93,7 +93,9 @@ export default function PreviewStructuredArray({
 
     return (
         <div className="w-full px-12">
-            <p className="text-sky-900 text-center mb-4">{structuredArrayItem.id}</p>
+            <p className="text-sky-900 dark:text-white text-center mb-4">
+                {structuredArrayItem.id}
+            </p>
 
             <Table
                 isLoading={isLoading}
@@ -118,11 +120,13 @@ export default function PreviewStructuredArray({
             {/* scatter plot, to be implemented later if it makes sense for structured data */}
             {showPlot && (
                 <div
-                    className={`${isLoading ? 'animate-pulse opacity-50' : ''} mt-8 mb-4 shadow-md p-2 rounded border border-slate-100`}
+                    className={`${isLoading ? 'animate-pulse opacity-50' : ''} mt-8 mb-4 shadow-md p-2 rounded border border-slate-100 dark:border-slate-600`}
                 >
                     <h3 className="text-center mt-4">{structuredArrayItem.id}</h3>
                     {blockCount > 1 && (
-                        <p className="text-center text-sm text-gray-500">Block: {block}</p>
+                        <p className="text-center text-sm text-gray-500 dark:text-slate-300">
+                            Block: {block}
+                        </p>
                     )}
 
                     <InputSliderRange

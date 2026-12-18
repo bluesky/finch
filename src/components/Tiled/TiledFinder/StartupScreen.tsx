@@ -76,9 +76,11 @@ export default function StartupScreen({
             {...props}
         >
             <div className="h-1/2 flex flex-col space-y-8 justify-end py-8 items-center">
-                <h2 className="text-slate-700 font-light text-lg">Enter your Tiled url</h2>
+                <h2 className="text-slate-700 dark:text-slate-100 font-light text-lg">
+                    Enter your Tiled url
+                </h2>
                 <input
-                    className="w-72 h-10 pl-2 border border-slate-500"
+                    className="w-72 h-10 pl-2 border border-slate-500 dark:bg-sky-950 dark:text-white dark:placeholder:text-slate-300"
                     type="text"
                     value={url ? url : ''}
                     onKeyDown={handleEnterKey}

@@ -89,7 +89,7 @@ export default function TiledPreview({
         if (isSparseStructure(previewItem)) {
             return <PreviewSparse sparseItem={previewItem} />;
         }
-        return <div className="text-red-500">Unsupported item type</div>;
+        return <div className="text-red-500 dark:text-red-400">Unsupported item type</div>;
     };
 
     return (
@@ -99,7 +99,7 @@ export default function TiledPreview({
         >
             <div className="flex justify-between px-2 pt-2 absolute top-0 w-full">
                 <div
-                    className="h-6 aspect-square hover:cursor-pointer hover:text-slate-600"
+                    className="h-6 aspect-square hover:cursor-pointer hover:text-slate-600 dark:hover:text-white"
                     onClick={() => setIsFullWidth(!isFullWidth)}
                 >
                     {isFullWidth ? (
@@ -108,7 +108,7 @@ export default function TiledPreview({
                         <ArrowsOut className="w-full h-full" />
                     )}
                 </div>
-                <div className="h-6 aspect-square hover:cursor-pointer hover:text-slate-600">
+                <div className="h-6 aspect-square hover:cursor-pointer hover:text-slate-600 dark:hover:text-white">
                     <DownloadSimple className="w-full h-full" />
                 </div>
             </div>

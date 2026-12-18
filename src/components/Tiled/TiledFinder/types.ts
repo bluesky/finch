@@ -158,7 +158,9 @@ export type TiledAuthProvider = {
     mode: 'password' | 'external' | 'token' | 'internal';
     links: {
         auth_endpoint: string;
-        [key: string]: string;
+        /** Browser-facing authorize URL for external (OIDC) providers. Newer Tiled servers only; prefer over `auth_endpoint` when present. */
+        authorize_endpoint?: string;
+        [key: string]: string | undefined;
     };
     confirmation_message: string;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

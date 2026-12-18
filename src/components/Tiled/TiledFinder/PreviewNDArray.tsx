@@ -113,17 +113,17 @@ export default function PreviewNDArray({
     return (
         <>
             <div className="flex flex-col w-full space-y-2">
-                <p className="text-sky-900 text-center">{arrayItem.id}</p>
+                <p className="text-sky-900 dark:text-white text-center">{arrayItem.id}</p>
                 <div
                     className={`${sliderCount > 2 ? '' : ''} flex flex-col items-center justify-center w-full space-x-4`}
                 >
                     <div
-                        className={`relative bg-slate-300 aspect-square max-h-full min-w-72 ${isFullWidth ? 'w-7/12' : 'w-1/2'}`}
+                        className={`relative bg-slate-300 dark:bg-slate-700 aspect-square max-h-full min-w-72 ${isFullWidth ? 'w-7/12' : 'w-1/2'}`}
                     >
                         {popoutUrl && (
                             <div
                                 onClick={() => onPopoutClick(popoutUrl)}
-                                className="absolute top-2 right-2 w-6 aspect-square hover:cursor-pointer hover:text-slate-500"
+                                className="absolute top-2 right-2 w-6 aspect-square hover:cursor-pointer hover:text-slate-500 dark:hover:text-white"
                             >
                                 <ArrowUpRight className="w-full h-full" />
                             </div>
@@ -132,15 +132,15 @@ export default function PreviewNDArray({
                             <div
                                 onClick={() => setUserToggledRGB((prev) => !prev)}
                                 title="Change view to RGB"
-                                className={`absolute top-9 right-2 w-6 aspect-square hover:cursor-pointer ${userToggledRGB ? 'text-sky-600' : 'hover:text-slate-500'}`}
+                                className={`absolute top-9 right-2 w-6 aspect-square hover:cursor-pointer ${userToggledRGB ? 'text-sky-600 dark:text-sky-400' : 'hover:text-slate-500 dark:hover:text-white'}`}
                             >
                                 <PaletteIcon className="w-full h-full" />
                             </div>
                         )}
                         {isLoading && (
-                            <div className="absolute inset-0 flex items-center justify-center bg-slate-300 z-10">
+                            <div className="absolute inset-0 flex items-center justify-center bg-slate-300 dark:bg-slate-700 z-10">
                                 <svg
-                                    className="animate-spin h-10 w-10 text-slate-400"
+                                    className="animate-spin h-10 w-10 text-slate-400 dark:text-slate-300"
                                     xmlns="http://www.w3.org/2000/svg"
                                     fill="none"
                                     viewBox="0 0 24 24"
@@ -162,7 +162,7 @@ export default function PreviewNDArray({
                             </div>
                         )}
                         {imageUrl && <img src={imageUrl} className="w-full h-full" />}
-                        <p className="text-sm text-center text-slate-500">{`True Dimensions:  [${arrayItem.attributes.structure.shape.join(', ')}]`}</p>
+                        <p className="text-sm text-center text-slate-500 dark:text-slate-300">{`True Dimensions:  [${arrayItem.attributes.structure.shape.join(', ')}]`}</p>
                     </div>
                     <div
                         className={`${sliderCount > 0 ? 'min-w-72 max-w-full w-1/2' : 'hidden'} flex flex-col space-y-4 pt-6 px-4`}

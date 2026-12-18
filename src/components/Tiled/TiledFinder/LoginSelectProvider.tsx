@@ -10,14 +10,14 @@ export type LoginSelectProviderProps = {
 export default function LoginSelectProvider({ handleClick, providers }: LoginSelectProviderProps) {
     return (
         <ul className="w-full flex justify-center flex-col mt-12 space-y-4 mb-4">
-            <h2 className="text-center text-2xl text-slate-600 mb-4 font-light">
+            <h2 className="text-center text-2xl text-slate-600 dark:text-slate-200 mb-4 font-light">
                 {' '}
                 Select Login Provider{' '}
             </h2>
             {providers.map((provider) => (
                 <li key={provider.provider} className="flex m-auto items-center space-x-2">
                     <button
-                        className="border border-slate-200 rounded-md w-72 min-w-fit text-lg py-1 hover:bg-slate-50 text-sky-700"
+                        className="border border-slate-200 dark:border-slate-600 rounded-md w-72 min-w-fit text-lg py-1 hover:bg-slate-50 dark:hover:bg-slate-700 text-sky-700 dark:text-sky-400"
                         onClick={() => handleClick(provider)}
                     >
                         LOG IN WITH {provider.provider.toLocaleUpperCase()}
@@ -26,7 +26,7 @@ export default function LoginSelectProvider({ handleClick, providers }: LoginSel
                         size={24}
                         data-tooltip-id={`provider-tooltip-${provider.provider}`}
                         data-tooltip-content={JSON.stringify(provider, null, 2)}
-                        className="cursor-help text-slate-500 hover:text-slate-700"
+                        className="cursor-help text-slate-500 dark:text-slate-300 hover:text-slate-700 dark:hover:text-white"
                     />
                     <Tooltip
                         id={`provider-tooltip-${provider.provider}`}

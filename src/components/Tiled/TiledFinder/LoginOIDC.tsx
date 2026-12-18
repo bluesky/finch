@@ -22,7 +22,10 @@ export default function LoginOIDC({
     const popupRef = useRef<Window | null>(null);
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-    const defaultLoginUrl = provider.links.auth_endpoint;
+    // Newer Tiled servers advertise `authorize_endpoint` (the Tiled-hosted redirect into the
+    // provider) alongside `auth_endpoint`, which now points at the provider's device-flow URL.
+    // Older servers only send `auth_endpoint`, so fall back to it for backwards compatibility.
+    const defaultLoginUrl = provider.links.authorize_endpoint || provider.links.auth_endpoint;
     const loginUrl = oidcRedirectUrl
         ? `${defaultLoginUrl}${defaultLoginUrl.includes('?') ? '&' : '?'}state=${oidcRedirectUrl}`
         : defaultLoginUrl;
@@ -120,7 +123,7 @@ export default function LoginOIDC({
 
     return (
         <section className="mt-8 flex flex-col items-center space-y-6">
-            <h2 className="text-3xl text-slate-700 font-light">
+            <h2 className="text-3xl text-slate-700 dark:text-slate-100 font-light">
                 {status === 'waiting' && 'Waiting for you to authenticate'}
                 {status === 'checking' && 'Checking authentication...'}
                 {status === 'success' && 'Authentication successful!'}
@@ -134,13 +137,16 @@ export default function LoginOIDC({
             )}
 
             {(status === 'waiting' || status === 'checking') && (
-                <CircleNotch className="text-slate-500 mt-4 animate-spin" size={72} />
+                <CircleNotch
+                    className="text-slate-500 dark:text-slate-300 mt-4 animate-spin"
+                    size={72}
+                />
             )}
 
             <p className="w-full px-12 text-wrap">
                 Having trouble finding the popup? Try going directly to{' '}
                 <a
-                    className="text-blue-500 underline"
+                    className="text-blue-500 dark:text-sky-400 underline"
                     href={loginUrl}
                     target="_blank"
                     rel="noopener noreferrer"

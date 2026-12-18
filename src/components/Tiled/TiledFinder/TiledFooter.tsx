@@ -20,7 +20,7 @@ export default function TiledFooter({ breadcrumbs, ...props }: TiledFooterProps)
                         const isLast: boolean = breadcrumbs.length - 1 === index;
                         return (
                             <div
-                                className={`flex items-center max-w-32 space-x-1 ${!isLast && 'hover:cursor-pointer hover:text-slate-500'}`}
+                                className={`flex items-center max-w-32 space-x-1 ${!isLast && 'hover:cursor-pointer hover:text-slate-500 dark:hover:text-white'}`}
                                 key={index}
                             >
                                 {item.icon && (

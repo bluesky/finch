@@ -19,7 +19,7 @@ const { Primary } = composeStories(stories);
 test('Primary story renders correctly', async () => {
     const { container } = render(<Primary />);
 
-    expect(screen.getByText('Tiled')).toBeInTheDocument();
+    expect(screen.getByAltText('Tiled')).toBeInTheDocument();
 
     // Run the play function manually if needed
     if (Primary.play) {

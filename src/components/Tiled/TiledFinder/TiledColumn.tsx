@@ -46,7 +46,7 @@ export function TiledColumn({
         return (
             <div
                 className={cn(
-                    'flex border-r border-r-slate-300 px-4',
+                    'flex border-r border-r-slate-300 dark:border-r-slate-600 px-4',
                     isFirstColumn ? 'flex-grow' : 'min-w-56 w-fit max-w-xs pt-2',
                     className,
                 )}
@@ -81,7 +81,7 @@ export function TiledColumn({
     return (
         <div
             className={cn(
-                'flex flex-col-reverse border-r border-r-slate-300 min-w-56 w-fit max-w-xs px-4 h-auto pt-2',
+                'flex flex-col-reverse border-r border-r-slate-300 dark:border-r-slate-600 min-w-56 w-fit max-w-xs px-4 h-auto pt-2',
                 isLoading && 'animate-pulse opacity-60',
                 className,
             )}
@@ -96,7 +96,7 @@ export function TiledColumn({
                                 ? () => handleNewPageClick(prevResultsLink, index)
                                 : () => {}
                         }
-                        className={`${prevResultsLink ? 'text-slate-600 hover:text-sky-500 hover:cursor-pointer' : 'text-slate-300'} text-base pl-4 pr-2`}
+                        className={`${prevResultsLink ? 'text-slate-600 dark:text-slate-200 hover:text-sky-500 hover:cursor-pointer' : 'text-slate-300 dark:text-slate-600'} text-base pl-4 pr-2`}
                     >
                         &lt;
                     </span>
@@ -106,7 +106,7 @@ export function TiledColumn({
                                 ? () => handleNewPageClick(nextResultsLink, index)
                                 : () => {}
                         }
-                        className={`${nextResultsLink ? 'text-slate-600 hover:text-sky-500 hover:cursor-pointer' : 'text-slate-300'} text-base`}
+                        className={`${nextResultsLink ? 'text-slate-600 dark:text-slate-200 hover:text-sky-500 hover:cursor-pointer' : 'text-slate-300 dark:text-slate-600'} text-base`}
                     >
                         &gt;
                     </span>

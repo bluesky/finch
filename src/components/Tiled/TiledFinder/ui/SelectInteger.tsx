@@ -37,14 +37,18 @@ export default function SelectInteger({
     return (
         <div className={`flex items-center ${className}`}>
             <div className="flex-1 text-right pr-4">
-                {label && <span className="text-sm font-medium text-gray-700">{label}:</span>}
+                {label && (
+                    <span className="text-sm font-medium text-gray-700 dark:text-slate-200">
+                        {label}:
+                    </span>
+                )}
             </div>
 
             <div className="flex gap-2">
                 <button
                     onClick={handleDecrement}
                     disabled={value === min}
-                    className="flex items-center justify-center w-8 h-8 bg-gray-200 hover:bg-gray-300 disabled:bg-gray-100 disabled:cursor-not-allowed rounded"
+                    className="flex items-center justify-center w-8 h-8 bg-gray-200 dark:bg-slate-700 hover:bg-gray-300 dark:hover:bg-slate-600 disabled:bg-gray-100 dark:disabled:bg-slate-800 disabled:cursor-not-allowed rounded"
                 >
                     ←
                 </button>
@@ -55,20 +59,22 @@ export default function SelectInteger({
                     max={max}
                     value={value}
                     onChange={handleInputChange}
-                    className="w-16 px-2 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-16 px-2 text-center dark:bg-sky-950 dark:text-white border border-gray-300 dark:border-slate-600 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
 
                 <button
                     onClick={handleIncrement}
                     disabled={value === max}
-                    className="flex items-center justify-center w-8 h-8 bg-gray-200 hover:bg-gray-300 disabled:bg-gray-100 disabled:cursor-not-allowed rounded"
+                    className="flex items-center justify-center w-8 h-8 bg-gray-200 dark:bg-slate-700 hover:bg-gray-300 dark:hover:bg-slate-600 disabled:bg-gray-100 dark:disabled:bg-slate-800 disabled:cursor-not-allowed rounded"
                 >
                     →
                 </button>
             </div>
 
             <div className="flex-1 text-left pl-4">
-                {showTotal && <span className="text-xs text-gray-500">of {max}</span>}
+                {showTotal && (
+                    <span className="text-xs text-gray-500 dark:text-slate-300">of {max}</span>
+                )}
             </div>
         </div>
     );

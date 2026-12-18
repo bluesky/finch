@@ -105,7 +105,7 @@ export default function InputSlider({
     const TickMark = ({ mark, displayValue = true }: TickMarkProps) => {
         return (
             <div
-                className="absolute -top-2 w-[1px] h-4 bg-gray-400"
+                className="absolute -top-2 w-[1px] h-4 bg-gray-400 dark:bg-slate-500"
                 style={{ left: generateLeftOffsetString(mark) }}
             >
                 {displayValue && (
@@ -131,7 +131,11 @@ export default function InputSlider({
             {...props}
         >
             {/** Optional Label on Left of Slider*/}
-            {label && <label className="font-medium text-gray-700 w-fit pr-2">{label}</label>}
+            {label && (
+                <label className="font-medium text-gray-700 dark:text-slate-200 w-fit pr-2">
+                    {label}
+                </label>
+            )}
 
             {/** Main Slider Component with ticks and thumb input*/}
             <div className="flex-grow flex items-center relative">
@@ -152,12 +156,12 @@ export default function InputSlider({
                     }}
                 >
                     <div className="relative ">
-                        <div className="absolute w-[0] h-4 top-1 bg-gray-400"></div>
+                        <div className="absolute w-[0] h-4 top-1 bg-gray-400 dark:bg-slate-500"></div>
                         <div className="absolute -translate-x-1/2 left-2 -y-translate-full -top-0">
                             <input
                                 type="number"
                                 value={value}
-                                className="w-16 text-center text-xs appearance-none bg-transparent py-[1px] group-hover:border border-slate-400"
+                                className="w-16 text-center text-xs appearance-none bg-transparent py-[1px] group-hover:border border-slate-400 dark:border-slate-600"
                                 onChange={handleChange}
                             />
                         </div>
@@ -187,11 +191,11 @@ export default function InputSlider({
 
             {/** Optional Input Box on Right of Slider*/}
             {showSideInput && (
-                <div className="w-fit pl-2 text-gray-700 flex justify-center items-center">
+                <div className="w-fit pl-2 text-gray-700 dark:text-slate-200 flex justify-center items-center">
                     <input
                         type="number"
                         value={value}
-                        className="text-center text-md w-12 border appearance-none bg-white/50"
+                        className="text-center text-md w-12 border dark:border-slate-500 appearance-none bg-white/50 dark:bg-sky-950 dark:text-white"
                         onChange={handleChange}
                     />
                     <p className="pl-1">{units}</p>

@@ -86,7 +86,7 @@ export default function PreviewTable({ tableItem }: PreviewTableProps) {
 
     return (
         <div className="w-full px-12">
-            <p className="text-sky-900 text-center mb-4">{tableItem.id}</p>
+            <p className="text-sky-900 dark:text-white text-center mb-4">{tableItem.id}</p>
             <p className="text-sm text-center">
                 Rows: {tableData?.length && tableData.length}{' '}
                 {partitionCount > 1 && '(in selected partition)'}
@@ -112,11 +112,13 @@ export default function PreviewTable({ tableItem }: PreviewTableProps) {
             {/* scatter plot goes here from visx */}
             {columns.length >= 2 && (
                 <div
-                    className={`${isLoading ? 'animate-pulse opacity-50' : ''} mt-8 mb-4 shadow-md p-2 rounded border border-slate-100`}
+                    className={`${isLoading ? 'animate-pulse opacity-50' : ''} mt-8 mb-4 shadow-md p-2 rounded border border-slate-100 dark:border-slate-600`}
                 >
                     <h3 className="text-center mt-4">{tableItem.id}</h3>
                     {partitionCount > 1 && (
-                        <p className="text-center text-sm text-gray-500">Partition: {partition}</p>
+                        <p className="text-center text-sm text-gray-500 dark:text-slate-300">
+                            Partition: {partition}
+                        </p>
                     )}
 
                     {tableData.length > 1 && (

@@ -20,7 +20,7 @@ const TiledBodyScrollRight = forwardRef<HTMLDivElement, TiledBodyScrollRightProp
         }, [children]);
         return (
             <div
-                className="w-full flex min-h-0 flex-grow border overflow-x-auto scrollbar-always-visible"
+                className="w-full flex min-h-0 flex-grow border dark:border-slate-600 overflow-x-auto scrollbar-always-visible"
                 ref={scrollContainerRef}
                 {...props}
             >

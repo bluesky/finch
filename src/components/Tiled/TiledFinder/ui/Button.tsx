@@ -21,8 +21,8 @@ export type ButtonProps = {
 export default function Button({
     cb = () => {},
     text = '',
-    bgColor = 'bg-sky-500',
-    hoverBgColor = 'hover:bg-sky-600',
+    bgColor = 'bg-sky-500 dark:bg-sky-600',
+    hoverBgColor = 'hover:bg-sky-600 dark:hover:bg-sky-500',
     textColor = 'text-white',
     styles = '',
     disabled = false,
@@ -48,15 +48,15 @@ export default function Button({
     };
 
     const secondaryBgColor = 'bg-transparent';
-    const secondaryHoverBgColor = 'hover:bg-slate-100';
-    const secondaryTextColor = 'text-black';
+    const secondaryHoverBgColor = 'hover:bg-slate-100 dark:hover:bg-slate-700';
+    const secondaryTextColor = 'text-black dark:text-slate-100';
 
     return (
         <button
             disabled={disabled}
             className={`
                 rounded-xl  font-medium w-fit
-                ${isSecondary ? `${secondaryBgColor} ${secondaryTextColor} border` : `${bgColor} ${textColor}`}
+                ${isSecondary ? `${secondaryBgColor} ${secondaryTextColor} border dark:border-slate-500` : `${bgColor} ${textColor}`}
                 ${disabled ? 'hover:cursor-not-allowed' : `${isSecondary ? `${secondaryHoverBgColor}` : hoverBgColor} hover:cursor-pointer`} 
                 ${textSizes[size]} 
                 ${paddingSizes[size]} 

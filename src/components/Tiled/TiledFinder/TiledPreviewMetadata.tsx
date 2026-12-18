@@ -24,7 +24,7 @@ export default function TiledPreviewMetadata({ item, ...props }: TiledPreviewMet
     }
     return (
         <div {...props} className="">
-            <h3 className="m-auto text-left pl-4 text-sky-950">Links</h3>
+            <h3 className="m-auto text-left pl-4 text-sky-950 dark:text-white">Links</h3>
             <ul className="flex w-full justify-start pl-8 space-x-6">
                 {linkKeys.map((key: string) => {
                     const value = item.links[key as keyof typeof item.links];
@@ -34,7 +34,7 @@ export default function TiledPreviewMetadata({ item, ...props }: TiledPreviewMet
                             <ButtonCopyToClipboard copyText={value} size="small" />
                             <a
                                 onClick={(e) => onPopoutClick(e, value)}
-                                className="text-blue-600 underline hover:text-blue-500"
+                                className="text-blue-600 dark:text-sky-400 underline hover:text-blue-500 dark:hover:text-sky-300"
                                 href={item.links[key as keyof typeof item.links]}
                             >
                                 {key}
@@ -44,9 +44,9 @@ export default function TiledPreviewMetadata({ item, ...props }: TiledPreviewMet
                 })}
             </ul>
 
-            <h3 className="m-auto text-left pl-4 mt-2 text-sky-950">Metadata</h3>
+            <h3 className="m-auto text-left pl-4 mt-2 text-sky-950 dark:text-white">Metadata</h3>
             <div className="px-8 " {...props}>
-                <pre className="text-sm font-mono text-gray-700 whitespace-pre-wrap break-words text-ellipsis">
+                <pre className="text-sm font-mono text-gray-700 dark:text-slate-200 whitespace-pre-wrap break-words text-ellipsis">
                     {JSON.stringify(sanitizedItem, null, 2)}
                 </pre>
             </div>

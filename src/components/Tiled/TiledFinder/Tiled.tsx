@@ -255,7 +255,7 @@ function TiledViewer({
                                 : `flex w-full h-full min-w-[600px] min-h-[500px] justify-center items-center ${
                                       size && sizeClassMap[size]
                                   } ${size && isExpanded && expandedSizeClassMap[size]}
-                            text-slate-700`,
+                            text-slate-700 dark:text-slate-100`,
                             backgroundClassName,
                         )}
                         onClick={handleClickOutside}
@@ -264,7 +264,7 @@ function TiledViewer({
                         <div
                             className={cn(
                                 `
-                                    flex flex-col border border-slate-400 shadow-lg rounded-md bg-white max-w-full max-h-full 
+                                    flex flex-col border border-slate-400 dark:border-slate-600 shadow-lg rounded-md bg-white dark:bg-slate-800 dark:text-slate-100 dark:[color-scheme:dark] max-w-full max-h-full 
                                     ${isPopup || isButtonMode ? 'h-full w-full max-h-[calc(100vh-12rem)] min-h-[500px] max-w-[calc(100vw-12rem)] min-w-[500px]' : sizeClassMap[size]} 
                                     ${isFullWidth ? 'w-full' : ''} ${isExpanded ? cn(size ? expandedSizeClassMap[size] : 'h-full w-full', expandedContentClassName) : ''}
                                 `,

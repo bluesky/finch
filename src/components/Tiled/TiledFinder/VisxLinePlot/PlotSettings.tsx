@@ -7,6 +7,7 @@ import { GlyphCross, GlyphDot, GlyphStar } from '@visx/glyph';
 import { curveLinear, curveStep, curveCardinal } from '@visx/curve';
 import { RenderTooltipGlyphProps } from '@visx/xychart/lib/components/Tooltip';
 import customTheme from './customTheme';
+import useIsDarkMode from './useIsDarkMode';
 import userPrefersReducedMotion from './userPrefersReducedMotion';
 import getAnimatedOrUnanimatedComponents from './getAnimatedOrUnanimatedComponents';
 //import charline from phosphor icons
@@ -14,6 +15,9 @@ import { ChartLine, X } from '@phosphor-icons/react';
 import PlotSettingsRow, { SettingConfig } from './PlotSettingsRow';
 
 import './Controls.css';
+
+/** visx's dark theme on the TiledFinder dark panel colour (slate-800), so the chart blends in. */
+const finchDarkTheme: XYChartTheme = { ...darkTheme, backgroundColor: '#1e293b' };
 
 const linearScaleConfig = { type: 'linear', zero: false } as const;
 const numTicks = 4;
@@ -95,7 +99,8 @@ export default function PlotSettings({
 }: PlotSettingsProps) {
     const [settings, setSettings] = useState({
         xAxisKey: Object.keys(data[0]).includes('time') ? 'time' : ('__index' as string),
-        theme: lightTheme,
+        // null = follow the page's dark mode; a theme here means the user picked one explicitly.
+        theme: null as XYChartTheme | null,
         useAnimatedComponents: !userPrefersReducedMotion(),
         animationTrajectory: 'center' as AnimationTrajectory | undefined,
         gridRows: false,
@@ -124,6 +129,8 @@ export default function PlotSettings({
         tooltipGlyphComponent: 'star' as 'star' | 'cross' | 'circle' | '🍍',
     });
     const [showSettings, setShowSettings] = useState<boolean>(false);
+    const isDarkMode = useIsDarkMode();
+    const theme: XYChartTheme = settings.theme ?? (isDarkMode ? finchDarkTheme : lightTheme);
 
     // Generic settings updater
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -184,12 +191,15 @@ export default function PlotSettings({
             theme: {
                 type: 'radio',
                 currentValue:
-                    settings.theme === lightTheme
-                        ? 'light'
-                        : settings.theme === darkTheme
-                          ? 'dark'
-                          : 'custom',
+                    settings.theme === null
+                        ? 'auto'
+                        : settings.theme === lightTheme
+                          ? 'light'
+                          : settings.theme === finchDarkTheme
+                            ? 'dark'
+                            : 'custom',
                 options: [
+                    { value: 'auto', label: 'auto' },
                     { value: 'light', label: 'light' },
                     { value: 'dark', label: 'dark' },
                     { value: 'custom', label: 'custom' },
@@ -278,8 +288,9 @@ export default function PlotSettings({
     // Handle special theme changes
     const handleThemeChange = useCallback(
         (value: string | boolean) => {
-            if (value === 'light') updateSetting('theme', lightTheme);
-            else if (value === 'dark') updateSetting('theme', darkTheme);
+            if (value === 'auto') updateSetting('theme', null);
+            else if (value === 'light') updateSetting('theme', lightTheme);
+            else if (value === 'dark') updateSetting('theme', finchDarkTheme);
             else if (value === 'custom') updateSetting('theme', customTheme);
         },
         [updateSetting],
@@ -324,7 +335,7 @@ export default function PlotSettings({
         [domain],
     );
 
-    const glyphOutline = settings.theme.gridStyles.stroke;
+    const glyphOutline = theme.gridStyles.stroke;
 
     const renderGlyph = useCallback(
         ({
@@ -494,7 +505,7 @@ export default function PlotSettings({
                 snapTooltipToDatumX: canSnapTooltipToDatum && settings.snapTooltipToDatumX,
                 snapTooltipToDatumY: canSnapTooltipToDatum && settings.snapTooltipToDatumY,
                 stackOffset: settings.stackOffset,
-                theme: settings.theme,
+                theme,
                 xAxisOrientation: settings.xAxisOrientation,
                 yAxisOrientation: settings.yAxisOrientation,
                 xAxisLabel: settings.xAxisKey === '__index' ? 'Index' : settings.xAxisKey, // Add this line
@@ -508,14 +519,14 @@ export default function PlotSettings({
                     width={6}
                     height={6}
                     orientation={['diagonalRightToLeft']}
-                    stroke={settings.theme?.axisStyles.x.bottom.axisLine.stroke}
+                    stroke={theme.axisStyles.x.bottom.axisLine.stroke}
                     strokeWidth={1.5}
                 />
             </svg>
 
             <div className="w-full flex flex-col justify-center gap-8 pl-4">
                 <span
-                    className="flex gap-2 items-center w-full hover:cursor-pointer hover:text-slate-500"
+                    className="flex gap-2 items-center w-full hover:cursor-pointer hover:text-slate-500 dark:hover:text-white"
                     onClick={() => setShowSettings(!showSettings)}
                 >
                     <ChartLine size={24} /> {showSettings ? 'Hide' : 'Show'} Plot Settings
@@ -525,7 +536,7 @@ export default function PlotSettings({
                     <PlotSettingsRow title="X-Axis" className="items-start">
                         <div className="flex flex-col gap-2">
                             <select
-                                className="w-36 border border-slate-200"
+                                className="w-36 border border-slate-200 dark:border-slate-600 dark:bg-sky-950 dark:text-white"
                                 value={settings.xAxisKey}
                                 onChange={(e) => updateSetting('xAxisKey', e.target.value)}
                             >
@@ -536,7 +547,7 @@ export default function PlotSettings({
                                     </option>
                                 ))}
                             </select>
-                            <p className="text-xs text-gray-600">
+                            <p className="text-xs text-gray-600 dark:text-slate-200">
                                 Current:{' '}
                                 {settings.xAxisKey === '__index'
                                     ? 'Array Index'
@@ -547,7 +558,7 @@ export default function PlotSettings({
                     <PlotSettingsRow title="Values" className="items-start">
                         <div className="flex flex-wrap">
                             <select
-                                className="w-36 h-24 flex-shrink-0 border border-slate-200"
+                                className="w-36 h-24 flex-shrink-0 border border-slate-200 dark:border-slate-600 dark:bg-sky-950 dark:text-white"
                                 multiple
                                 value={dataKeys}
                                 onChange={(e) => {
@@ -580,7 +591,7 @@ export default function PlotSettings({
                                             )
                                         }
                                         key={key}
-                                        className="flex items-center mx-2 hover:cursor-pointer text-slate-400 hover:text-red-500"
+                                        className="flex items-center mx-2 hover:cursor-pointer text-slate-400 dark:text-slate-300 hover:text-red-500"
                                     >
                                         {key} <X size={12} />
                                     </span>

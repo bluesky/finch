@@ -35,7 +35,7 @@ export default function TiledRowPreview({
 }: TiledRowPreviewProps) {
     if (!selectedContainerForPreview && !previewItem) {
         return (
-            <div className="w-full h-full flex items-center justify-center text-slate-400 text-sm select-none">
+            <div className="w-full h-full flex items-center justify-center text-slate-400 dark:text-slate-300 text-sm select-none">
                 Select container or data to preview
             </div>
         );
@@ -44,7 +44,7 @@ export default function TiledRowPreview({
     if (selectedContainerForPreview) {
         return (
             <div className="w-full h-full overflow-y-auto py-4">
-                <h2 className="px-4 pb-2 font-medium text-slate-700 truncate">
+                <h2 className="px-4 pb-2 font-medium text-slate-700 dark:text-slate-100 truncate">
                     {selectedContainerForPreview.id}
                 </h2>
                 <TiledPreviewMetadata item={selectedContainerForPreview} />
