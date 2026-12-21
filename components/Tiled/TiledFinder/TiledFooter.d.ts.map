@@ -1,0 +1,1 @@
+{"version":3,"file":"TiledFooter.d.ts","sourceRoot":"","sources":["../../../../src/components/Tiled/TiledFinder/TiledFooter.tsx"],"names":[],"mappings":"AAAA,OAAO,EAAE,UAAU,EAAE,MAAM,SAAS,CAAC;AAErC,KAAK,gBAAgB,GAAG;IACpB,WAAW,CAAC,EAAE,UAAU,EAAE,CAAC;CAC9B,CAAC;AACF,MAAM,CAAC,OAAO,UAAU,WAAW,CAAC,EAAE,WAAW,EAAE,GAAG,KAAK,EAAE,EAAE,gBAAgB,2CAwC9E"}

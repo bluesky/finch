@@ -20,6 +20,8 @@ export type FinchAppLayoutProps = {
      * When provided, `headerLogoUrl` is not rendered.
      */
     headerLogoIcon?: React.ReactElement;
+    /** Arbitrary JSX rendered on the right side of the header. */
+    headerRightSlot?: React.ReactNode;
     /** Additional CSS classes applied to the outer main content area. */
     classNameMainContent?: string;
     /** Additional CSS classes applied to the scrolling main content area that holds the page padding. */
@@ -45,5 +47,5 @@ export type FinchAppLayoutProps = {
     /** Additional CSS classes applied to the root layout element. */
     className?: string;
 };
-export default function FinchAppLayout({ routes, headerTitle, showPageTitle, headerLogoUrl, headerLogoIcon, classNameMainContent, classNameMainContentScrollContainer, classNameMainContentInnerContainer, classNamePageTabs, classNamePageTabsActive, classNamePageTabsInactive, classNameHeader, classNameHeaderTitle, classNameHeaderPageTitle, classNameSidebar, classNameSidebarActiveLink, classNameSidebarInactiveLink, classNameImage, className, ...props }: FinchAppLayoutProps): import("react/jsx-runtime").JSX.Element;
+export default function FinchAppLayout({ routes, headerTitle, showPageTitle, headerLogoUrl, headerLogoIcon, headerRightSlot, classNameMainContent, classNameMainContentScrollContainer, classNameMainContentInnerContainer, classNamePageTabs, classNamePageTabsActive, classNamePageTabsInactive, classNameHeader, classNameHeaderTitle, classNameHeaderPageTitle, classNameSidebar, classNameSidebarActiveLink, classNameSidebarInactiveLink, classNameImage, className, ...props }: FinchAppLayoutProps): import("react/jsx-runtime").JSX.Element;
 //# sourceMappingURL=FinchAppLayout.d.ts.map
