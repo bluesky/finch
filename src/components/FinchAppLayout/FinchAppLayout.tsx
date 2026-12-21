@@ -27,6 +27,8 @@ export type FinchAppLayoutProps = {
      * When provided, `headerLogoUrl` is not rendered.
      */
     headerLogoIcon?: React.ReactElement;
+    /** Arbitrary JSX rendered on the right side of the header. */
+    headerRightSlot?: React.ReactNode;
     /** Additional CSS classes applied to the outer main content area. */
     classNameMainContent?: string;
     /** Additional CSS classes applied to the scrolling main content area that holds the page padding. */
@@ -58,6 +60,7 @@ export default function FinchAppLayout({
     showPageTitle,
     headerLogoUrl,
     headerLogoIcon,
+    headerRightSlot,
     classNameMainContent,
     classNameMainContentScrollContainer,
     classNameMainContentInnerContainer,
@@ -101,6 +104,7 @@ export default function FinchAppLayout({
                 classNameTitle={classNameHeaderTitle}
                 classNamePageTitle={classNameHeaderPageTitle}
                 classNameImage={classNameImage}
+                rightSlot={headerRightSlot}
             />
             <FinchMainContent
                 routes={routes}
