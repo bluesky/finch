@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { TiledSearchItem, XArrayStructure, TiledTableRow } from './types';
 import { useTiledArrayAsJSONQuery } from '@/api/tiled';
-import { generateSearchPath } from './utils';
+import { useTiledItemPath } from './useTiledItemPath';
 import Table from './Table';
 
 type PreviewXArrayProps = {
@@ -17,7 +17,7 @@ export default function PreviewXArray({ xarrayItem }: PreviewXArrayProps) {
     const tableContainerRef = useRef<HTMLDivElement | null>(null);
 
     const structure = xarrayItem.attributes.structure;
-    const searchPath = generateSearchPath(xarrayItem);
+    const searchPath = useTiledItemPath(xarrayItem);
     const rowLoadSize = 20;
 
     // Extract dimension names and calculate block counts for each dimension

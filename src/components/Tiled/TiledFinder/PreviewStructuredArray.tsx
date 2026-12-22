@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { TiledSearchItem, StructuredArrayStructure, TiledStructuredArrayData } from './types';
 import { useTiledArrayAsJSONQuery } from '@/api/tiled';
-import { generateSearchPath } from './utils';
+import { useTiledItemPath } from './useTiledItemPath';
 import InputSliderRange from './ui/InputSliderRange';
 import SelectInteger from './ui/SelectInteger';
 import Table from './Table';
@@ -26,10 +26,7 @@ export default function PreviewStructuredArray({
 
     // Calculate block count based on chunks (similar to partitions for tables)
     const blockCount = structuredArrayItem.attributes.structure.chunks[0].length;
-    const searchPath = useMemo(
-        () => generateSearchPath(structuredArrayItem),
-        [structuredArrayItem],
-    );
+    const searchPath = useTiledItemPath(structuredArrayItem);
     const rowLoadSize = 20;
 
     // Extract column names from the structured array fields

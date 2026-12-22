@@ -22,6 +22,7 @@ import {
     getTiledStructureIcon,
     generateSearchPath,
     getLastSearchFromLocalStorage,
+    getRelativeAncestors,
     writeSearchPathToLocalStorage,
 } from './utils';
 
@@ -40,32 +41,14 @@ export type useTiledProps = {
 type Url = string;
 
 /**
- * Helper function to calculate the effective ancestor length accounting for global initial path
+ * How many columns deep an item sits: its ancestors, less the client's initial path, which ancestors
+ * include but columns do not.
  * @param ancestors - Array of ancestor strings from a TiledSearchItem
- * @param globalInitialPath - The client's initial path, which ancestors include but columns do not
+ * @param globalInitialPath - The client's initial path
  * @returns The effective ancestor length after accounting for global initial path segments
  */
-const getEffectiveAncestorLength = (ancestors: string[], globalInitialPath: string): number => {
-    let effectiveAncestorLength = ancestors.length;
-
-    if (globalInitialPath) {
-        const cleanGlobalPath = globalInitialPath.replace(/^\/+|\/+$/g, '');
-        const globalPathSegments = cleanGlobalPath ? cleanGlobalPath.split('/') : [];
-
-        // If ancestors start with the global initial path segments, subtract those from the length
-        if (globalPathSegments.length > 0 && ancestors.length >= globalPathSegments.length) {
-            const ancestorsStartWithGlobal = globalPathSegments.every(
-                (segment, index) => ancestors[index] === segment,
-            );
-
-            if (ancestorsStartWithGlobal) {
-                effectiveAncestorLength = ancestors.length - globalPathSegments.length;
-            }
-        }
-    }
-
-    return effectiveAncestorLength;
-};
+const getEffectiveAncestorLength = (ancestors: string[], globalInitialPath: string): number =>
+    getRelativeAncestors(ancestors, globalInitialPath).length;
 
 export const useTiled = ({
     url,
@@ -85,6 +68,8 @@ export const useTiled = ({
     const initialPathRef = useRef('');
     initialPathRef.current =
         typeof client.getInitialPath === 'function' ? client.getInitialPath() : '';
+    // Item ancestors start at the server root, but the client adds its initial path to every request,
+    // so every path built from an item is given the initial path to drop.
 
     const rootRequest = useCallback(
         (revision?: number): TiledColumnRequest => ({
@@ -99,7 +84,7 @@ export const useTiled = ({
     const containerRequest = useCallback(
         (item: TiledSearchItem<TiledStructures>): TiledColumnRequest => ({
             kind: 'search',
-            path: generateSearchPath(item),
+            path: generateSearchPath(item, undefined, initialPathRef.current),
             //sort key may be 'time' for RE data or defaults to '_'
             config: {
                 searchOptions: {
@@ -180,7 +165,7 @@ export const useTiled = ({
                 //user has clicked back onto a container.
                 const item = ancestorStack.current[currentAncestorId.current];
                 updateCurrentSelectedItem(item);
-                writeSearchPathToLocalStorage(item);
+                writeSearchPathToLocalStorage(item, initialPathRef.current);
             }
         };
     }
@@ -190,7 +175,7 @@ export const useTiled = ({
             currentAncestorId.current = currentAncestorId.current + 1;
             const item = ancestorStack.current[currentAncestorId.current];
             updateCurrentSelectedItem(item);
-            writeSearchPathToLocalStorage(item);
+            writeSearchPathToLocalStorage(item, initialPathRef.current);
         };
     }
 
@@ -267,7 +252,7 @@ export const useTiled = ({
     const handleColumnItemClick = useCallback((item: TiledSearchItem<TiledStructures>) => {
         updateAncestorRefs(item);
         updateCurrentSelectedItem(item);
-        writeSearchPathToLocalStorage(item);
+        writeSearchPathToLocalStorage(item, initialPathRef.current);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
@@ -293,7 +278,7 @@ export const useTiled = ({
                     setPreviewItem(null);
                     setPreviewSize('hidden');
                     updateAncestorRefs(item);
-                    writeSearchPathToLocalStorage(item);
+                    writeSearchPathToLocalStorage(item, initialPathRef.current);
 
                     const newState = prevBreadcrumbs.slice(0, depth);
                     const newBreadcrumb: Breadcrumb = {
@@ -307,7 +292,7 @@ export const useTiled = ({
                 // non-container: show preview
                 updateAncestorRefs(item);
                 updateCurrentSelectedItem(item);
-                writeSearchPathToLocalStorage(item);
+                writeSearchPathToLocalStorage(item, initialPathRef.current);
                 setSelectedContainerForPreview(null);
             }
         },
@@ -397,6 +382,7 @@ export const useTiled = ({
                     ? generateSearchPath(
                           ancestorStack.current[ancestorStack.current.length - 1],
                           id,
+                          initialPathRef.current,
                       )
                     : id;
             //show only that item in the last column (empty if it does not exist)
@@ -410,7 +396,11 @@ export const useTiled = ({
             //perform a metadata search on the current path
             const currentPath =
                 ancestorStack.current.length > 0
-                    ? generateSearchPath(ancestorStack.current[ancestorStack.current.length - 1])
+                    ? generateSearchPath(
+                          ancestorStack.current[ancestorStack.current.length - 1],
+                          undefined,
+                          initialPathRef.current,
+                      )
                     : '';
             //update the last column with the search results
             replaceLastColumn({
@@ -430,7 +420,11 @@ export const useTiled = ({
             //perform a spec search on the current path
             const currentPath =
                 ancestorStack.current.length > 0
-                    ? generateSearchPath(ancestorStack.current[ancestorStack.current.length - 1])
+                    ? generateSearchPath(
+                          ancestorStack.current[ancestorStack.current.length - 1],
+                          undefined,
+                          initialPathRef.current,
+                      )
                     : '';
             //update the last column with the search results
             replaceLastColumn({

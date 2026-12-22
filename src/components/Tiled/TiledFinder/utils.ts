@@ -109,9 +109,28 @@ export const getTiledStructureIcon = (item: TiledSearchItem<TiledStructures>) =>
 };
 
 /**
+ * Strips the client's initial path from the front of an item's ancestors.
+ *
+ * The server reports `ancestors` from its root, while the client prefixes every request path with its
+ * initial path. Keeping the leading segments would put the initial path into a URL twice
+ * (`/metadata/D/D/temperature`). Ancestors that do not start with the initial path are returned as is.
+ * @param ancestors - The item's `attributes.ancestors`, from the server root
+ * @param initialPath - The client's initial path, e.g. `'D'` or `'/raw/2024/'`
+ * @returns The ancestors relative to the initial path
+ */
+export const getRelativeAncestors = (ancestors: string[], initialPath?: string): string[] => {
+    const prefix = (initialPath ?? '').split('/').filter(Boolean);
+    if (prefix.length === 0 || ancestors.length < prefix.length) return ancestors;
+    const startsWithPrefix = prefix.every((segment, index) => ancestors[index] === segment);
+    return startsWithPrefix ? ancestors.slice(prefix.length) : ancestors;
+};
+
+/**
  * Generates the search path for a TiledSearchItem by combining ancestors and item ID
  * @param item - The TiledSearchItem to generate the path for
  * @param extra - Optional additional string to append to the path
+ * @param initialPath - The client's initial path. Pass it whenever the result is sent to the client,
+ *   which adds the initial path itself; it is then removed from the front of the ancestors.
  * @returns The complete search path as a string
  * @example
  * ```typescript
@@ -122,9 +141,10 @@ export const getTiledStructureIcon = (item: TiledSearchItem<TiledStructures>) =>
 export const generateSearchPath = (
     item: TiledSearchItem<TiledStructures>,
     extra?: string,
+    initialPath?: string,
 ): string => {
-    const ancestors = item.attributes.ancestors;
-    let searchPath: string = ancestors.length > 0 ? item.attributes.ancestors.join('/') + '/' : '';
+    const ancestors = getRelativeAncestors(item.attributes.ancestors, initialPath);
+    let searchPath: string = ancestors.length > 0 ? ancestors.join('/') + '/' : '';
     searchPath += item.id;
     if (extra) {
         searchPath += `/${extra}`;
@@ -254,12 +274,16 @@ export const getLastSearchFromLocalStorage = () => {
  * // Clears the search history in localStorage
  * ```
  */
-export const writeSearchPathToLocalStorage = (item: TiledSearchItem<TiledStructures> | '') => {
+export const writeSearchPathToLocalStorage = (
+    item: TiledSearchItem<TiledStructures> | '',
+    initialPath?: string,
+) => {
     if (typeof window === 'undefined') return;
     if (typeof item === 'string' || !item) {
         localStorage.setItem('lastSearchHistory', '');
     } else if (item) {
-        const searchPath = generateSearchPath(item);
+        // Stored relative to the initial path: the restore walks it from the top-level column.
+        const searchPath = generateSearchPath(item, undefined, initialPath);
         localStorage.setItem('lastSearchHistory', searchPath);
         return searchPath;
     }
