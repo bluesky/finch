@@ -35,6 +35,8 @@ const fakeClient = {
     getArrayAsImagePath: vi.fn(),
     getTablePartitionAsJSONSequence: vi.fn(),
     getArrayAsJSON: vi.fn(),
+    // The previews build item paths relative to the client's initial path.
+    getInitialPath: () => '',
 };
 
 function renderWithClient(ui: ReactElement) {

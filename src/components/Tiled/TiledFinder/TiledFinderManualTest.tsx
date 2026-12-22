@@ -25,8 +25,8 @@ const TEST_CASES: TestCase[] = [
     {
         id: 'Demo1',
         name: 'Default View',
-        element: <Tiled />,
-        info: 'The default view, which should render the viewer properly.',
+        element: <Tiled initialPath="D" onSelectCallback={(data) => console.log(data)} />,
+        info: 'The default view, starting on initial path "D"',
         command: `tiled serve config ${SERVICES}/tiled_demo.yml`,
     },
     {

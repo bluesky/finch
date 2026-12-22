@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { keepPreviousData } from '@tanstack/react-query';
 import { TiledSearchItem, TableStructure, TiledTableRow } from './types';
 import { useTiledTablePartitionAsJSONSequenceQuery } from '@/api/tiled';
-import { generateSearchPath } from './utils';
+import { useTiledItemPath } from './useTiledItemPath';
 import InputSliderRange from './ui/InputSliderRange';
 import VisxLinePlot from './VisxLinePlot/VisxLinePlot';
 import SelectInteger from './ui/SelectInteger';
@@ -23,7 +23,7 @@ export default function PreviewTable({ tableItem }: PreviewTableProps) {
     const tableContainerRef = useRef<HTMLDivElement | null>(null);
 
     const partitionCount = tableItem.attributes.structure.npartitions;
-    const searchPath = useMemo(() => generateSearchPath(tableItem), [tableItem]);
+    const searchPath = useTiledItemPath(tableItem);
     const rowLoadSize = 20;
 
     // A different table starts again at its first partition.

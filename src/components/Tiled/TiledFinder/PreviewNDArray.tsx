@@ -3,7 +3,8 @@ import { keepPreviousData } from '@tanstack/react-query';
 import InputSlider from './ui/InputSlider';
 import Button from './ui/Button';
 import { TiledSearchItem, ArrayStructure, Slider } from './types';
-import { generateSearchPath, onPopoutClick, createSliders, detectRGBInfo } from './utils';
+import { useTiledItemPath } from './useTiledItemPath';
+import { onPopoutClick, createSliders, detectRGBInfo } from './utils';
 import { useTiledArrayAsPngQuery, useTiledArrayImagePath } from '@/api/tiled';
 import { ArrowUpRight, PaletteIcon } from '@phosphor-icons/react';
 
@@ -34,7 +35,7 @@ export default function PreviewNDArray({
     // For channelFirst arrays ([3, H, W, ...]) the first dim is channel — skip it for sliders
     const shapeForSliders = rgbInfo.channelFirst ? shape.slice(1) : shape;
 
-    const searchPath = generateSearchPath(arrayItem);
+    const searchPath = useTiledItemPath(arrayItem);
     const frameKey = `${searchPath}|${sliderCount}|${rgbInfo.channelFirst}`;
     const stack = frame?.key === frameKey ? frame.stack : null;
 
